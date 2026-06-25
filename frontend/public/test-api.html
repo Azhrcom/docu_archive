@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test API Connection</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; }
+        .success { color: green; }
+        .error { color: red; }
+        pre { background: #f5f5f5; padding: 10px; border-radius: 5px; overflow: auto; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        .result { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>📄 DocArchive - API Test</h1>
+    
+    <div>
+        <button onclick="testHealth()">Test Health</button>
+        <button onclick="testLogin()">Test Login</button>
+        <button onclick="testCORS()">Test CORS</button>
+    </div>
+    
+    <div id="result" class="result">
+        <p>Click a button to test...</p>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000/api/';
+        const resultDiv = document.getElementById('result');
+
+        function showResult(data, isSuccess) {
+            resultDiv.innerHTML = `
+                <div style="background: ${isSuccess ? '#e8f5e9' : '#ffebee'}; 
+                            padding: 15px; 
+                            border-radius: 8px; 
+                            border: 1px solid ${isSuccess ? '#a5d6a7' : '#ffcdd2'}">
+                    <h3 style="color: ${isSuccess ? '#2e7d32' : '#c62828'}">
+                        ${isSuccess ? '✅ Success' : '❌ Error'}
+                    </h3>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                </div>
+            `;
+        }
+
+        async function testHealth() {
+            try {
+                const response = await fetch('http://localhost:8000/api/test/');
+                const data = await response.json();
+                showResult(data, true);
+            } catch (err) {
+                showResult({ error: err.message }, false);
+            }
+        }
+
+        async function testLogin() {
+            try {
+                const response = await fetch('http://localhost:8000/api/users/login/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: 'admin', password: 'admin123' })
+                });
+                const data = await response.json();
+                showResult(data, response.ok);
+            } catch (err) {
+                showResult({ error: err.message }, false);
+            }
+        }
+
+        async function testCORS() {
+            try {
+                const response = await fetch('http://localhost:8000/api/test/', {
+                    mode: 'cors',
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                showResult({ ...data, cors: '✅ CORS is working' }, true);
+            } catch (err) {
+                showResult({ error: err.message, cors: '❌ CORS issue detected' }, false);
+            }
+        }
+    </script>
+</body>
+</html>

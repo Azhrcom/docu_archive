@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocArchive - Document Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px 60px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .logo {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        .status {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 5px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        .links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .link-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+        .link-card .icon {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .link-card h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        .link-card p {
+            font-size: 0.8rem;
+            color: #999;
+            margin: 0;
+        }
+        .link-card.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .link-card.primary p {
+            color: rgba(255,255,255,0.8);
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 0.8rem;
+            color: #999;
+        }
+        .credentials {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+        .credentials code {
+            background: #e9ecef;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .links {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">📄</div>
+        <h1>DocArchive</h1>
+        <p>Professional Document Management System</p>
+        <div class="status">✅ System Running</div>
+        
+        <div class="credentials">
+            🔑 Default Login: <code>admin</code> / <code>admin123</code>
+        </div>
+        
+        <div class="links">
+            <a href="/admin/" class="link-card primary">
+                <span class="icon">⚙️</span>
+                <h3>Admin Panel</h3>
+                <p>Manage your system</p>
+            </a>
+            <a href="/api/" class="link-card">
+                <span class="icon">🔗</span>
+                <h3>API Explorer</h3>
+                <p>REST API endpoints</p>
+            </a>
+            <a href="http://localhost:3000" class="link-card">
+                <span class="icon">🎨</span>
+                <h3>Frontend App</h3>
+                <p>React interface</p>
+            </a>
+            <a href="/api/health/" class="link-card">
+                <span class="icon">❤️</span>
+                <h3>Health Check</h3>
+                <p>System status</p>
+            </a>
+        </div>
+        
+        <div class="footer">
+            DocArchive v2.0.0 | Built with Django & React
+        </div>
+    </div>
+</body>
+</html>
